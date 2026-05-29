@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Tools - Utility Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛠️ Basic Tools</h1>
+            <p>A collection of handy utilities for everyday tasks</p>
+        </header>
+
+        <nav class="tool-nav">
+            <button class="nav-btn active" data-tool="calculator">Calculator</button>
+            <button class="nav-btn" data-tool="notes">Notes</button>
+            <button class="nav-btn" data-tool="converter">Unit Converter</button>
+            <button class="nav-btn" data-tool="timer">Timer</button>
+            <button class="nav-btn" data-tool="todo">To-Do List</button>
+        </nav>
+
+        <!-- Calculator Tool -->
+        <section id="calculator" class="tool-section active">
+            <h2>Calculator</h2>
+            <div class="calculator">
+                <input type="text" id="calcDisplay" class="calc-display" readonly>
+                <div class="calc-buttons">
+                    <button class="btn calc-btn" onclick="appendCalc('7')">7</button>
+                    <button class="btn calc-btn" onclick="appendCalc('8')">8</button>
+                    <button class="btn calc-btn" onclick="appendCalc('9')">9</button>
+                    <button class="btn calc-btn operator" onclick="appendCalc('/')">/</button>
+                    
+                    <button class="btn calc-btn" onclick="appendCalc('4')">4</button>
+                    <button class="btn calc-btn" onclick="appendCalc('5')">5</button>
+                    <button class="btn calc-btn" onclick="appendCalc('6')">6</button>
+                    <button class="btn calc-btn operator" onclick="appendCalc('*')">*</button>
+                    
+                    <button class="btn calc-btn" onclick="appendCalc('1')">1</button>
+                    <button class="btn calc-btn" onclick="appendCalc('2')">2</button>
+                    <button class="btn calc-btn" onclick="appendCalc('3')">3</button>
+                    <button class="btn calc-btn operator" onclick="appendCalc('-')">-</button>
+                    
+                    <button class="btn calc-btn" onclick="appendCalc('0')">0</button>
+                    <button class="btn calc-btn" onclick="appendCalc('.')">.</button>
+                    <button class="btn calc-btn equals" onclick="calculateResult()">=</button>
+                    <button class="btn calc-btn operator" onclick="appendCalc('+')">+</button>
+                    
+                    <button class="btn calc-btn clear" onclick="clearCalc()">C</button>
+                    <button class="btn calc-btn clear" onclick="deleteCalc()">DEL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Tool -->
+        <section id="notes" class="tool-section">
+            <h2>Notes</h2>
+            <div class="notes-container">
+                <textarea id="noteText" class="note-textarea" placeholder="Write your notes here..."></textarea>
+                <div class="notes-buttons">
+                    <button class="btn" onclick="saveNote()">Save Note</button>
+                    <button class="btn" onclick="clearNote()">Clear</button>
+                    <button class="btn" onclick="downloadNote()">Download</button>
+                </div>
+                <div id="notesList" class="notes-list"></div>
+            </div>
+        </section>
+
+        <!-- Unit Converter Tool -->
+        <section id="converter" class="tool-section">
+            <h2>Unit Converter</h2>
+            <div class="converter-container">
+                <div class="converter-group">
+                    <label>Length</label>
+                    <input type="number" id="meters" placeholder="Meters" onchange="convertLength()">
+                    <input type="text" id="feet" placeholder="Feet" readonly>
+                    <button class="btn" onclick="convertLength()">Convert</button>
+                </div>
+                <div class="converter-group">
+                    <label>Temperature</label>
+                    <input type="number" id="celsius" placeholder="Celsius" onchange="convertTemp()">
+                    <input type="text" id="fahrenheit" placeholder="Fahrenheit" readonly>
+                    <button class="btn" onclick="convertTemp()">Convert</button>
+                </div>
+                <div class="converter-group">
+                    <label>Weight</label>
+                    <input type="number" id="kg" placeholder="Kilograms" onchange="convertWeight()">
+                    <input type="text" id="lbs" placeholder="Pounds" readonly>
+                    <button class="btn" onclick="convertWeight()">Convert</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timer Tool -->
+        <section id="timer" class="tool-section">
+            <h2>Timer & Stopwatch</h2>
+            <div class="timer-container">
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+                <div class="timer-buttons">
+                    <button class="btn" id="startBtn" onclick="startTimer()">Start</button>
+                    <button class="btn" onclick="pauseTimer()">Pause</button>
+                    <button class="btn" onclick="resetTimer()">Reset</button>
+                </div>
+                <div class="timer-input">
+                    <input type="number" id="timerSeconds" placeholder="Seconds" min="0" value="60">
+                </div>
+            </div>
+        </section>
+
+        <!-- To-Do List Tool -->
+        <section id="todo" class="tool-section">
+            <h2>To-Do List</h2>
+            <div class="todo-container">
+                <div class="todo-input">
+                    <input type="text" id="todoInput" placeholder="Add a new task..." onkeypress="if(event.key === 'Enter') addTodo()">
+                    <button class="btn" onclick="addTodo()">Add</button>
+                </div>
+                <ul id="todoList" class="todo-list"></ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Basic Tools | Simple Utilities for Daily Use</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
